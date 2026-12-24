@@ -1,0 +1,17 @@
+[
+ {
+  "MRPArea": "1010",
+  "MRPAreaCategory": "01",
+  "MRPAreaText": "MRP area plant 1010"
+ },
+ {
+  "MRPArea": "1710",
+  "MRPAreaCategory": "01",
+  "MRPAreaText": "MRP area plant 1710"
+ },
+ {
+  "MRPArea": "222M",
+  "MRPAreaCategory": "01",
+  "MRPAreaText": "MRP area plant 222M"
+ }
+]

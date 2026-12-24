@@ -1,0 +1,36 @@
+<!--
+    Custom filter controls of the List Report. Both send the service's own property in the GET call
+    (see onBeforeRebindTableExtension in ListReportExt.controller.js):
+      Period Indicator  -> dropdown Monthly / Weekly / Daily  -> $filter=PeriodType eq 'M' | 'W' | 'D'
+      Last Change Date  -> calendar (date range)              -> $filter=LastChangeDate ge ... and LastChangeDate le ...
+      Search            -> text                                -> $filter=substringof('TEXT',Product) or ... (other key fields)
+-->
+<core:FragmentDefinition xmlns="sap.m" xmlns:smartfilterbar="sap.ui.comp.smartfilterbar" xmlns:core="sap.ui.core">
+	<!-- order of the filter fields: Search, Material, Plant, MRP Area, Period Indicator, Last Change Date -->
+	<!-- Search (like the old app): text searched in material, plant, MRP area, version, type, plan, changed by -->
+	<smartfilterbar:ControlConfiguration key="BasicSearch" index="0" label="{@i18n>SearchFilter}" groupId="_BASIC" visibleInAdvancedArea="true">
+		<smartfilterbar:customControl>
+			<SearchField id="basicSearch-field" placeholder="{@i18n>SearchPlaceholder}" search="onBasicSearch" liveChange="onBasicSearchLiveChange"/>
+		</smartfilterbar:customControl>
+	</smartfilterbar:ControlConfiguration>
+	<smartfilterbar:ControlConfiguration key="Product" index="1" groupId="_BASIC"/>
+	<smartfilterbar:ControlConfiguration key="Plant" index="2" groupId="_BASIC"/>
+	<smartfilterbar:ControlConfiguration key="MRPArea" index="3" groupId="_BASIC"/>
+	<smartfilterbar:ControlConfiguration key="PeriodIndicator" index="4" label="{@i18n>PeriodTypeFilter}" groupId="_BASIC" visibleInAdvancedArea="true">
+		<smartfilterbar:customControl>
+			<ComboBox id="PeriodIndicator-comboBox" selectedKey="M" selectionChange="onSelectionChange">
+				<items>
+					<core:Item key="M" text="{@i18n>PeriodIndicatorFilterItem01}"/>
+					<core:Item key="W" text="{@i18n>PeriodIndicatorFilterItem02}"/>
+					<core:Item key="D" text="{@i18n>PeriodIndicatorFilterItem03}"/>
+				</items>
+			</ComboBox>
+		</smartfilterbar:customControl>
+	</smartfilterbar:ControlConfiguration>
+
+	<smartfilterbar:ControlConfiguration key="LastChangeDateRange" index="5" label="{@i18n>LastChangeDateFilter}" groupId="_BASIC" visibleInAdvancedArea="true">
+		<smartfilterbar:customControl>
+			<DateRangeSelection id="LastChangeDate-calendar" displayFormat="medium" change="onLastChangeDateChange"/>
+		</smartfilterbar:customControl>
+	</smartfilterbar:ControlConfiguration>
+</core:FragmentDefinition>

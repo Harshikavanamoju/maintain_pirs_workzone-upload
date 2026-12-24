@@ -1,0 +1,18 @@
+<!--
+    "Maintain Quantities per Period" - replaces the GeneralInformation facet of the PlannedIndepRqmtItem object page.
+    Used for Edit, Create and Upload and Edit (same as the old app). The grid itself is built in the controller.
+-->
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="zns.zfftp.maintainpirs.ext.controller.materialDetail">
+	<VBox id="detailTable_panel" width="100%">
+		<OverflowToolbar id="tabToolbar">
+			<Title id="materialDetailTitle" text="{grid>/title}"/>
+			<DatePicker id="startDate" value="{grid>/startDate}" change="onChangePlanStartDate" valueFormat="yyyy-MM-dd" displayFormat="medium"
+				tooltip="{@i18n>PlanStartDateToolTip}" width="12rem" visible="{= ${grid>/mode} !== 'UPLOAD' }"/>
+			<ToolbarSpacer/>
+			<Button id="massEdit" text="{@i18n>MassMaintenanceButton}" type="Emphasized" press="onMassEditPressed"
+				tooltip="{@i18n>MassMaintenanceButtonToolTip}" enabled="{= ${grid>/rowCount} > 0 }"/>
+			<Button id="idDownlaod" icon="sap-icon://excel-attachment" type="Transparent" press="onDownloadButtonPressed"
+				tooltip="{@i18n>DownloadToExcelButtonToolTipExp}" enabled="{= ${grid>/mode} === 'EDIT' }"/>
+		</OverflowToolbar>
+	</VBox>
+</mvc:View>

@@ -1,0 +1,23 @@
+<!--
+    Upload and Edit dialog. The file is read in the browser (FileReader); the old app first posted it to
+    PP_FCDM_MASS_MAINT/Excel_Upload for a virus scan - that endpoint does not exist in ZUI_FTPPLND_INDEP_RQMT_O2_SRV.
+-->
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:l="sap.ui.layout.form">
+	<Dialog id="uploadDialog" contentWidth="340px" title="{@i18n>UploadFiletitle}">
+		<l:SimpleForm editable="true">
+			<l:content>
+				<Label text="{@i18n>UploadLableText}" tooltip="{@i18n>UploadFileNameToolTip}"/>
+				<VBox>
+					<u:FileUploader id="idfileUploaderer" width="100%" sameFilenameAllowed="true" placeholder="{@i18n>UploadFilePlaceHolder}"
+						fileType="csv,CSV" maximumFileSize="1" fileSizeExceed="fileSizepopup" change="handleValueChange" style="Emphasized"/>
+				</VBox>
+			</l:content>
+		</l:SimpleForm>
+		<beginButton>
+			<Button id="uploadContinueButton" text="{@i18n>UploadButtonText}" press="onUploadPressed" type="Emphasized" enabled="false"/>
+		</beginButton>
+		<endButton>
+			<Button press="UploadCancel" text="{@i18n>UploadCancelButtonText}"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

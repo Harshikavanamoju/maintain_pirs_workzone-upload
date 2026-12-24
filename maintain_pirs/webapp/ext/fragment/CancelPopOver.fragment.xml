@@ -1,0 +1,10 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Popover showHeader="false" class="sapUiPopupWithPadding" placement="Top" contentMinWidth="250px">
+		<content>
+			<VBox>
+				<Text text="{@i18n>DiscardChangesPopOverMessage}"/>
+				<Button text="{@i18n>DiscardChangesButtonText}" width="220px" press="onPressDiscard"/>
+			</VBox>
+		</content>
+	</Popover>
+</core:FragmentDefinition>

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+#
+# Optional: deployment to the ABAP repository (BSP application) with "npm run deploy-abap". For Work Zone use ui5-deploy.yaml / mta.yaml.
+# Before the first deploy, set:
+#   app.name       BSP application name (Z..., max. 15 characters)
+#   app.package    ABAP package ($TMP for a local test without transport)
+#   app.transport  transport request (leave empty for $TMP)
+specVersion: "4.0"
+metadata:
+  name: zns.zfftp.maintainpirs
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        ignoreCertErrors: false
+        target:
+          url: http://saps4hana:44300
+          client: '201'
+          destination: S4BasicAuthXAD201_BAS
+        app:
+          name: ZFTP_MAINTPIRS
+          description: Maintain PIRs - Daily, Weekly, Monthly
+          package: $TMP
+          transport: ''
+        exclude:
+          - /test/

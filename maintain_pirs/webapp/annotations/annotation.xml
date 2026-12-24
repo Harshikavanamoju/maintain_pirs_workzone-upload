@@ -1,0 +1,326 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/sap/ZUI_FTPPLND_INDEP_RQMT_O2_SRV/$metadata">
+        <edmx:Include Namespace="ZUI_FTPPLND_INDEP_RQMT_O2_SRV" Alias="SAP"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">
+
+            <!-- ===================== List Report (entity PlannedIndepRqmtItem) - fields as generated ===================== -->
+            <Annotations Target="SAP.PlannedIndepRqmtItemType">
+                <Annotation Term="UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>Product</PropertyPath>
+                        <PropertyPath>Plant</PropertyPath>
+                        <PropertyPath>MRPArea</PropertyPath>
+                        <!-- PeriodType and LastChangeDate are filtered with the custom controls Period Indicator (dropdown)
+                             and Last Change Date (calendar), see ext/fragment/Customfilter.fragment.xml -->
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Product"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Plant"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LastChangeDate"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+
+                <!-- ===================== Period detail page (row click) ===================== -->
+                <Annotation Term="UI.HeaderInfo">
+                    <Record Type="UI.HeaderInfoType">
+                        <PropertyValue Property="TypeName" String="Planned Independent Requirement"/>
+                        <PropertyValue Property="TypeNamePlural" String="Planned Independent Requirements"/>
+                        <PropertyValue Property="Title">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="Product"/>
+                            </Record>
+                        </PropertyValue>
+                        <PropertyValue Property="Description">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="PlndIndepRqmtPeriod"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.HeaderFacets">
+                    <Collection>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Header_MRP"/>
+                        </Record>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Header_Other"/>
+                        </Record>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#PlannedQuantity"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.DataPoint" Qualifier="PlannedQuantity">
+                    <Record Type="UI.DataPointType">
+                        <PropertyValue Property="Value" Path="PlannedQuantity"/>
+                        <PropertyValue Property="Title" String="Planned Quantity"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.FieldGroup" Qualifier="Header_MRP">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="Plant"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="MRPArea"/></Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.FieldGroup" Qualifier="Header_Other">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="PlndIndepRqmtVersion"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="PeriodType"/></Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.Facets">
+                    <Collection>
+                        <Record Type="UI.CollectionFacet">
+                            <PropertyValue Property="ID" String="GeneralInformation"/>
+                            <PropertyValue Property="Label" String="General Information"/>
+                            <PropertyValue Property="Facets">
+                                <Collection>
+                                    <Record Type="UI.ReferenceFacet">
+                                        <PropertyValue Property="ID" String="BasicData"/>
+                                        <PropertyValue Property="Label" String="Basic Data"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Basic_Details"/>
+                                    </Record>
+                                    <Record Type="UI.ReferenceFacet">
+                                        <PropertyValue Property="ID" String="Requirement"/>
+                                        <PropertyValue Property="Label" String="Requirement"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Basic_Details2"/>
+                                    </Record>
+                                    <Record Type="UI.ReferenceFacet">
+                                        <PropertyValue Property="ID" String="PeriodData"/>
+                                        <PropertyValue Property="Label" String="Period"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Period"/>
+                                    </Record>
+                                    <Record Type="UI.ReferenceFacet">
+                                        <PropertyValue Property="ID" String="Changes"/>
+                                        <PropertyValue Property="Label" String="Changes"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Changes"/>
+                                    </Record>
+                                </Collection>
+                            </PropertyValue>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.FieldGroup" Qualifier="Basic_Details">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="Product"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="Plant"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="MRPArea"/></Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="to_PlndIndepRqmt/PlndIndepRqmtIsActive"/>
+                                    <PropertyValue Property="Label" String="Version Active"/>
+                                </Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="UnitOfMeasure"/></Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.FieldGroup" Qualifier="Basic_Details2">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="PlndIndepRqmtType"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="PlndIndepRqmtVersion"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="RequirementPlan"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="RequirementSegment"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="PlndIndepRqmtInternalID"/></Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.FieldGroup" Qualifier="Period">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="PlndIndepRqmtPeriod"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="PeriodType"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="PlndIndepRqmtPeriodStartDate"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="PlannedQuantity"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="WithdrawalQuantity"/></Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.FieldGroup" Qualifier="Changes">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="LastChangedByUser"/></Record>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="LastChangeDate"/></Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+
+            <!-- labels -->
+            <Annotations Target="SAP.PlannedIndepRqmtItemType/LastChangeDate">
+                <Annotation Term="Common.Label" String="Last Change Date"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="SAP.PlannedIndepRqmtItemType/PeriodType">
+                <Annotation Term="Common.Label" String="Period Indicator"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="SAP.PlannedIndepRqmtItemType/PlndIndepRqmtPeriodStartDate">
+                <Annotation Term="Common.Label" String="Period Start Date"/>
+            </Annotations>
+            <Annotations Target="SAP.PlannedIndepRqmtItemType/PlannedQuantity">
+                <Annotation Term="Common.Label" String="Planned Quantity"/>
+            </Annotations>
+            <Annotations Target="SAP.PlannedIndepRqmtItemType/UnitOfMeasure">
+                <Annotation Term="Common.Label" String="UoM"/>
+            </Annotations>
+
+            <!-- no standard Create button in the List Report (PIRs are created with the custom Create action) -->
+            <Annotations Target="SAP.ZUI_FTPPLND_INDEP_RQMT_O2_SRV_Entities/PlannedIndepRqmtItem">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+
+            <!-- Material: I_MaterialPlant (Material + Plant), description and MRP controller shown -->
+            <Annotations Target="SAP.PlannedIndepRqmtItemType/Product">
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Material"/>
+                        <PropertyValue Property="CollectionPath" String="I_MaterialPlant"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Product"/>
+                                    <PropertyValue Property="ValueListProperty" String="Material"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Plant"/>
+                                    <PropertyValue Property="ValueListProperty" String="Plant"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Material_Text"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="MRPController"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <!-- Plant: dropdown from I_Plant -->
+            <Annotations Target="SAP.PlannedIndepRqmtItemType/Plant">
+                <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Plant"/>
+                        <PropertyValue Property="CollectionPath" String="I_Plant"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Plant"/>
+                                    <PropertyValue Property="ValueListProperty" String="Plant"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="PlantName"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP.I_PlantType/Plant">
+                <Annotation Term="Common.Text" Path="PlantName">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextLast"/>
+                </Annotation>
+            </Annotations>
+            <!-- MRP Area: I_MRPAreaVH (as generated, text shown instead of copied into the field) -->
+            <Annotations Target="SAP.PlannedIndepRqmtItemType/MRPArea">
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="MRP Area"/>
+                        <PropertyValue Property="CollectionPath" String="I_MRPAreaVH"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="MRPArea"/>
+                                    <PropertyValue Property="ValueListProperty" String="MRPArea"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="MRPAreaText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+
+            <!-- ===================== PIR page = "Maintain Quantities per Period" grid ===================== -->
+            <Annotations Target="SAP.PlannedIndepRqmtType">
+                <Annotation Term="UI.HeaderInfo">
+                    <Record Type="UI.HeaderInfoType">
+                        <PropertyValue Property="TypeName" String="Planned Independent Requirements"/>
+                        <PropertyValue Property="TypeNamePlural" String="Planned Independent Requirements"/>
+                        <PropertyValue Property="Title">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" String="Maintain PIRs"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <!-- this facet is replaced by ext/view/materialDetail.view.xml (manifest: ReplaceFacet|PlannedIndepRqmt|GeneralInformation) -->
+                <Annotation Term="UI.Facets">
+                    <Collection>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="ID" String="GeneralInformation"/>
+                            <PropertyValue Property="Label" String="Maintain Quantities per Period"/>
+                            <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#GeneralInformation"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.FieldGroup" Qualifier="GeneralInformation">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField"><PropertyValue Property="Value" Path="Product"/></Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP.PlannedIndepRqmtType/PlndIndepRqmtIsActive">
+                <Annotation Term="Common.Label" String="Version Active"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,36 @@
+<!--
+    Mass Maintenance: set a quantity for the selected periods of all materials in the grid, or copy the
+    quantities of a reference material. (The old "<Forecast Quantity>" option read PlannedIndepRqmtForecast,
+    which does not exist in ZUI_FTPPLND_INDEP_RQMT_O2_SRV.)
+-->
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns="sap.m">
+	<Dialog contentWidth="420px" title="{@i18n>MassMaintenanceDialogTitle}">
+		<f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+			adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1">
+			<f:content>
+				<Label text="{@i18n>SelectPlanningPeriodDialofLabel}" tooltip="{@i18n>SelectPlanningPeriodDialofLabel}" required="true"/>
+				<MultiComboBox id="periodsInput" selectedKeys="{mass>/selectedPeriods}" items="{mass>/periods}" showSelectAll="true">
+					<core:Item key="{mass>key}" text="{mass>key}"/>
+				</MultiComboBox>
+				<Label text="{@i18n>ProposedQuantityDialogLabel}" tooltip="{@i18n>ProposedQuantityDialogLabel}" required="true"/>
+				<Select id="listId" selectedKey="{mass>/option}">
+					<core:Item key="enter" text="{@i18n>ProposedQuantityDropDownEnterQuantity}"/>
+					<core:Item key="ref" text="{@i18n>ProposedQuantityDropDownCopyQuantity}"/>
+				</Select>
+				<Label text="{@i18n>ProposedQuantityDialogLabel}" visible="{= ${mass>/option} === 'enter' }"/>
+				<Input id="quantity" value="{mass>/quantity}" placeholder="{@i18n>ProposedQuantityDialogPlaceHolder}" type="Number"
+					visible="{= ${mass>/option} === 'enter' }" valueState="{mass>/quantityState}" valueStateText="{mass>/quantityStateText}"/>
+				<Label text="{@i18n>ReferenceMaterialLabel}" visible="{= ${mass>/option} === 'ref' }"/>
+				<Select id="referenceMaterial" selectedKey="{mass>/refRow}" items="{mass>/rows}" visible="{= ${mass>/option} === 'ref' }" width="100%">
+					<core:Item key="{mass>index}" text="{mass>text}"/>
+				</Select>
+			</f:content>
+		</f:SimpleForm>
+		<beginButton>
+			<Button press="onPressOk" text="{@i18n>MassMaintenaceDialogButtonOK}" type="Emphasized"/>
+		</beginButton>
+		<endButton>
+			<Button press="onMassCancel" text="{@i18n>MassMaintenaceDialogButtonCancel}"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

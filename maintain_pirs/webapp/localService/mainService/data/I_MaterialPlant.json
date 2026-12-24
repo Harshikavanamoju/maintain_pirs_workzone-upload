@@ -1,0 +1,32 @@
+[
+ {
+  "Material": "FG126",
+  "Material_Text": "Finished good 126",
+  "Plant": "1010",
+  "MRPController": "001"
+ },
+ {
+  "Material": "TG11",
+  "Material_Text": "Trading good 11",
+  "Plant": "1010",
+  "MRPController": "001"
+ },
+ {
+  "Material": "RM200",
+  "Material_Text": "Raw material 200",
+  "Plant": "1710",
+  "MRPController": "001"
+ },
+ {
+  "Material": "RM300",
+  "Material_Text": "Raw material 300",
+  "Plant": "1010",
+  "MRPController": "001"
+ },
+ {
+  "Material": "F41003221",
+  "Material_Text": "Pump assembly",
+  "Plant": "1010",
+  "MRPController": "001"
+ }
+]

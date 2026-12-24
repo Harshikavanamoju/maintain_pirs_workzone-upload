@@ -1,0 +1,50 @@
+[
+ {
+  "Plant": "1010",
+  "PlantName": "Plant 1 DE",
+  "ValuationArea": "1010",
+  "PlantCustomer": "",
+  "PlantSupplier": "",
+  "FactoryCalendar": "01",
+  "DefaultPurchasingOrganization": "",
+  "SalesOrganization": "",
+  "AddressID": "",
+  "PlantCategory": "",
+  "DistributionChannel": "",
+  "Division": "",
+  "Language": "EN",
+  "IsMarkedForArchiving": false
+ },
+ {
+  "Plant": "1710",
+  "PlantName": "Plant 1 US",
+  "ValuationArea": "1710",
+  "PlantCustomer": "",
+  "PlantSupplier": "",
+  "FactoryCalendar": "01",
+  "DefaultPurchasingOrganization": "",
+  "SalesOrganization": "",
+  "AddressID": "",
+  "PlantCategory": "",
+  "DistributionChannel": "",
+  "Division": "",
+  "Language": "EN",
+  "IsMarkedForArchiving": false
+ },
+ {
+  "Plant": "222M",
+  "PlantName": "Plant 222M",
+  "ValuationArea": "222M",
+  "PlantCustomer": "",
+  "PlantSupplier": "",
+  "FactoryCalendar": "01",
+  "DefaultPurchasingOrganization": "",
+  "SalesOrganization": "",
+  "AddressID": "",
+  "PlantCategory": "",
+  "DistributionChannel": "",
+  "Division": "",
+  "Language": "EN",
+  "IsMarkedForArchiving": false
+ }
+]

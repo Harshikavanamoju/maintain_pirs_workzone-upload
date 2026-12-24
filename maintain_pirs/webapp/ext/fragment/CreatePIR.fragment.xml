@@ -1,0 +1,43 @@
+<!--
+    Create PIR dialog (opened from the List Report "Create" button with exactly one row selected).
+    The service has no value-help sets for version / requirement type, so the lists show the standard values
+    (as in the old app) plus the values of existing PIRs of the material; free input is allowed.
+-->
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+	<Dialog id="createPIRDialog" contentWidth="520px" title="{@i18n>CreatePIRtitle}">
+		<f:SimpleForm id="CreatePIRForm" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12"
+			adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+			singleContainerFullSize="true">
+			<f:content>
+				<Label text="{@i18n>CreateMaterialLabel}"/>
+				<Text text="{create>/Product} ({create>/Plant} / {create>/MRPArea})"/>
+				<Label text="{@i18n>SelectVersion}" tooltip="{@i18n>SelectVersion}" required="true"/>
+				<ComboBox id="versionListId" selectedKey="{create>/version}" maxLength="2" items="{create>/versions}"
+					change="onVersionListChange" valueState="{create>/versionState}" valueStateText="{@i18n>VersionErrorMessageText}">
+					<core:Item key="{create>key}" text="{create>text}"/>
+				</ComboBox>
+				<Label text="{@i18n>VersionActive}" tooltip="{@i18n>VersionActive}"/>
+				<Switch id="versionActvId" state="{create>/verAct}" customTextOn="{@i18n>Yes}" customTextOff="{@i18n>No}" tooltip="{@i18n>VersionActive}"/>
+				<Label text="{@i18n>ReqTypeLabel}" tooltip="{@i18n>ReqTypeLabel}" required="true"/>
+				<ComboBox id="reqTypeListId" selectedKey="{create>/reqType}" maxLength="4" items="{create>/reqTypes}"
+					valueState="{create>/reqTypeState}" valueStateText="{@i18n>ReqTypeRequired}" change="onReqTypeChange">
+					<core:Item key="{create>key}" text="{create>text}"/>
+				</ComboBox>
+				<Label text="{@i18n>ReqPlanLabel}" tooltip="{@i18n>ReqPlanLabel}"/>
+				<Input id="reqPlanSelId" value="{create>/reqPlan}" maxLength="10" liveChange="onLiveChangeInput" valueState="{create>/reqPlanState}"
+					valueStateText="{@i18n>ErrorSpecialCharacter}"/>
+				<!-- Requirement Segment: hidden like in the old app. The backend does not accept a segment on create
+				     ("Property 'RequirementSegment' is invalid"), so new PIRs are always created without segment. -->
+				<Label text="{@i18n>ReqSegLabel}" tooltip="{@i18n>ReqSegLabel}" visible="false"/>
+				<Input id="reqSegListId" value="{create>/reqSeg}" maxLength="40" visible="false"/>
+			</f:content>
+		</f:SimpleForm>
+		<beginButton>
+			<Button id="createEditPIRButtonId" enabled="{= ${create>/reqPlanState} !== 'Error' }" press="onPressCreateEditPIR"
+				text="{@i18n>CreateDialogButtonOK}" type="Emphasized"/>
+		</beginButton>
+		<endButton>
+			<Button press="onCreatePIRCancel" text="{@i18n>CreateCancelDialogButtonCancel}"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

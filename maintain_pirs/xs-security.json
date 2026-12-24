@@ -1,0 +1,7 @@
+{
+  "xsappname": "zns-zfftp-maintainpirs",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of Maintain PIRs",
+  "scopes": [],
+  "role-templates": []
+}

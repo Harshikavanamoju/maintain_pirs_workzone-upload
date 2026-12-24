@@ -1,0 +1,72 @@
+[
+ {
+  "Material": "FG126",
+  "Material_Text": "Finished good 126",
+  "MaterialType": "FERT",
+  "MaterialGroup": "01",
+  "MaterialBaseUnit": "PC",
+  "MaterialGrossWeight": "1.000",
+  "MaterialNetWeight": "1.000",
+  "MaterialWeightUnit": "KG",
+  "MaterialManufacturerNumber": "",
+  "MaterialManufacturerPartNumber": "",
+  "AuthorizationGroup": "",
+  "IsBatchManagementRequired": false
+ },
+ {
+  "Material": "TG11",
+  "Material_Text": "Trading good 11",
+  "MaterialType": "HAWA",
+  "MaterialGroup": "01",
+  "MaterialBaseUnit": "KG",
+  "MaterialGrossWeight": "1.000",
+  "MaterialNetWeight": "1.000",
+  "MaterialWeightUnit": "KG",
+  "MaterialManufacturerNumber": "",
+  "MaterialManufacturerPartNumber": "",
+  "AuthorizationGroup": "",
+  "IsBatchManagementRequired": false
+ },
+ {
+  "Material": "RM200",
+  "Material_Text": "Raw material 200",
+  "MaterialType": "ROH",
+  "MaterialGroup": "01",
+  "MaterialBaseUnit": "EA",
+  "MaterialGrossWeight": "1.000",
+  "MaterialNetWeight": "1.000",
+  "MaterialWeightUnit": "KG",
+  "MaterialManufacturerNumber": "",
+  "MaterialManufacturerPartNumber": "",
+  "AuthorizationGroup": "",
+  "IsBatchManagementRequired": false
+ },
+ {
+  "Material": "RM300",
+  "Material_Text": "Raw material 300",
+  "MaterialType": "ROH",
+  "MaterialGroup": "01",
+  "MaterialBaseUnit": "EA",
+  "MaterialGrossWeight": "1.000",
+  "MaterialNetWeight": "1.000",
+  "MaterialWeightUnit": "KG",
+  "MaterialManufacturerNumber": "",
+  "MaterialManufacturerPartNumber": "",
+  "AuthorizationGroup": "",
+  "IsBatchManagementRequired": false
+ },
+ {
+  "Material": "F41003221",
+  "Material_Text": "Pump assembly",
+  "MaterialType": "FERT",
+  "MaterialGroup": "01",
+  "MaterialBaseUnit": "EA",
+  "MaterialGrossWeight": "1.000",
+  "MaterialNetWeight": "1.000",
+  "MaterialWeightUnit": "KG",
+  "MaterialManufacturerNumber": "",
+  "MaterialManufacturerPartNumber": "",
+  "AuthorizationGroup": "",
+  "IsBatchManagementRequired": false
+ }
+]
